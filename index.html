@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noai,noimageai">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Мухтов Ильнур">
+<meta name="copyright" content="© 2026 Мухтов Ильнур. Все права защищены.">
+<meta name="apple-mobile-web-app-title" content="Сигналы Мухтова">
+<title>Сигналы Мухтова</title>
+<!--! © 2026 Мухтов Ильнур. Все права защищены. Закрытый сервис, вход по личному коду. Алгоритм — коммерческая тайна, на этой странице его нет.
+Взлом, обход входа, передача кода другим людям, разбор кода, восстановление алгоритма (в том числе с помощью ИИ), автоматический сбор и перепродажа сигналов без письменного разрешения запрещены.
+© 2026 Ilnur Mukhtov. All rights reserved. Private service. Proprietary. Circumventing access, sharing access codes, reverse engineering, reconstruction of the algorithm (including with AI tools), scraping and resale of the signals are prohibited without written permission. -->
+<style>
+:root{--bg:#0e1116;--card:#171b22;--card2:#1f252f;--line:#2a313c;--text:#f2f4f7;--mute:#9aa4b2;--up:#1fbf75;--dn:#f0483e;--a:#5b9bff;--b:#f5a623;--c:#a78bfa;--ac:var(--a)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#gate{max-width:420px;margin:0 auto;min-height:100vh;min-height:100svh;padding:calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;justify-content:center}
+#gate h1{margin:0 0 4px;font-size:28px;font-weight:800;letter-spacing:-.02em}#gate .s{margin:0 0 26px;color:var(--mute)}
+#gate label{display:block;font-weight:600;margin-bottom:8px}
+#gate input{width:100%;height:58px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 16px;font-size:21px;font-weight:700;letter-spacing:.06em;text-align:center;text-transform:uppercase;outline:0}
+#gate input:focus{border-color:var(--a)}#gate input::placeholder{color:#4a5361}
+#gate button{width:100%;height:56px;margin-top:12px;border:0;border-radius:14px;background:var(--a);color:#0b0d11;font-size:18px;font-weight:800;cursor:pointer}#gate button:disabled{opacity:.6}
+#gate .tg{display:flex;align-items:center;justify-content:center;height:58px;border-radius:14px;background:#2aabee;color:#fff;font-size:18px;font-weight:800;text-decoration:none}#gate .or{margin:22px 0 10px;text-align:center;color:var(--mute);font-size:14px}#gate #go{background:var(--card2);color:var(--text);border:1px solid var(--line)}.v{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+#err{min-height:46px;margin:12px 0 0;color:#ff8a80;font-size:15px}
+#gate .w{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}#gate .w b{color:var(--text)}#gate .w p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<form id="gate" autocomplete="off">
+<h1>Сигналы Мухтова</h1><p class="s" id="sub">Закрытый сервис. Вход только для своих.</p>
+<a class="tg" id="tgb" href="https://t.me/muhtov_signals_bot">Войти через Telegram</a>
+<div id="byc"><p class="or">или по личному коду</p>
+<label for="code" class="v">Ваш код</label>
+<input id="code" name="code" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20">
+<button id="go" type="submit">Войти</button></div>
+<p id="err" role="alert"></p>
+<div class="w"><p>Доступ открывает Ильнур Мухтов. Он личный: другому человеку его передавать нельзя.</p><p><b>© 2026 Мухтов Ильнур. Все права защищены.</b> Взлом, обход входа, копирование и перепродажа сигналов, восстановление алгоритма, в том числе с помощью ИИ, запрещены.</p></div>
+</form>
+<noscript>Для входа включите JavaScript.</noscript>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},C=window.crypto&&crypto.subtle,dk=null,od=null,bk=null,me=null,ex={},raw=null,T=null,B='../hyperliquid-board/',OLD='Вход обновился. Закройте это окно и нажмите «Открыть» внизу слева в боте. Если не помогло, напишите Ильнуру.';
+function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function hex(b){return Array.from(b,function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+function unhex(s){return Uint8Array.from(s.match(/../g),function(x){return parseInt(x,16)})}
+function save(v){try{v?localStorage.setItem('sg_key',v):localStorage.removeItem('sg_key')}catch(e){}}
+function saved(){try{return localStorage.getItem('sg_key')}catch(e){return null}}
+function clean(s){var R='АВСЕНКМРТХУ',L='ABCEHKMPTXY';return s.toUpperCase().replace(/[А-Я]/g,function(x){var i=R.indexOf(x);return i<0?x:L[i]}).replace(/[^A-Z0-9]/g,'')}
+function derive(code){return C.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']).then(function(k){return C.deriveBits({name:'PBKDF2',hash:'SHA-512',salt:new TextEncoder().encode('muhtov-signals-v1'),iterations:210000},k,320)}).then(function(b){return new Uint8Array(b)})}
+function bytes(k,b){return C.importKey('raw',k,'AES-GCM',false,['decrypt']).then(function(q){return C.decrypt({name:'AES-GCM',iv:b.slice(0,12)},q,b.slice(12))}).then(function(x){return new Uint8Array(x)})}
+function open(k,b){return bytes(k,b).then(function(x){return new TextDecoder().decode(x)})}
+function net(u){return fetch(u+'?'+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('net');return r})}
+function unlock(z){return net('k.json').then(function(r){return r.json()}).then(function(K){var x=K[hex(z.slice(0,8))];if(!x)throw new Error('code');return open(z.slice(8),b64(x)).then(function(t){t=JSON.parse(t);if(!mine(t.t))throw new Error('tg');dk=b64(t.k);od=t.o?b64(t.o):null;me=t.n;ex=t;raw=z})})}
+// вход, выданный ботом, работает только в Telegram того человека, которому выдан
+function mine(t){if(!t)return true;var u=T&&T.initDataUnsafe&&T.initDataUnsafe.user;return!!u&&(typeof t==='number'?u.id===t:('@'+(u.username||'')).toLowerCase()===t)}
+function file(n){return net(n+'.bin').then(function(r){return r.arrayBuffer()}).then(function(b){return open(dk,new Uint8Array(b))})}
+// ключ сменили, пока страница была открыта: пробуем войти заново тем же кодом
+function get(n){return file(n).catch(function(e){if(e.message==='net')throw e;return unlock(raw).then(function(){return file(n)},function(q){if(q.message==='code'||q.message==='tg')out(T?OLD:'Доступ закрыт.');throw q})})}
+// распаковка gzip: встроенная, а в старых браузерах своя
+function gunzip(b){if(window.DecompressionStream)return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function(x){return new Uint8Array(x)});return Promise.resolve().then(function(){return inflate(b)})}
+function inflate(s){var n=s.length,o=new Uint8Array(s[n-4]|s[n-3]<<8|s[n-2]<<16|s[n-1]<<24>>>0),w=0,p=10,h=0,c=0,f=s[3],end=0,LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LX=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],DX=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],i;
+  if(f&4)p+=2+(s[p]|s[p+1]<<8);if(f&8)while(s[p++]);if(f&16)while(s[p++]);if(f&2)p+=2;
+  function bits(k){while(c<k){h|=s[p++]<<c;c+=8}var v=h&(1<<k)-1;h>>>=k;c-=k;return v}
+  function tree(L){var C=new Uint16Array(16),O=new Uint16Array(16),S=new Uint16Array(L.length),i;for(i=0;i<L.length;i++)C[L[i]]++;C[0]=0;for(i=1;i<16;i++)O[i]=O[i-1]+C[i-1];for(i=0;i<L.length;i++)if(L[i])S[O[L[i]]++]=i;return[C,S]}
+  function sym(t){var a=0,b=0,l=0;do{a=2*a+bits(1);l++;b+=t[0][l];a-=t[0][l]}while(a>=0);return t[1][b+a]}
+  while(!end){end=bits(1);var ty=bits(2),L,D;if(ty===0){h=c=0;var q=s[p]|s[p+1]<<8;p+=4;o.set(s.subarray(p,p+q),w);w+=q;p+=q;continue}
+    if(ty===1){var F=new Uint8Array(288);for(i=0;i<288;i++)F[i]=i<144?8:i<256?9:i<280?7:8;L=tree(F);D=tree(new Uint8Array(30).fill(5))}
+    else{var a=bits(5)+257,b=bits(5)+1,e=bits(4)+4,Z=new Uint8Array(19),R=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];for(i=0;i<e;i++)Z[R[i]]=bits(3);var t=tree(Z),A=new Uint8Array(a+b);for(i=0;i<a+b;){var y=sym(t);if(y<16)A[i++]=y;else{var v=y===16?A[i-1]:0,m=y===16?3+bits(2):y===17?3+bits(3):11+bits(7);while(m--)A[i++]=v}}L=tree(A.subarray(0,a));D=tree(A.subarray(a))}
+    for(;;){var x=sym(L);if(x<256)o[w++]=x;else if(x===256)break;else{x-=257;var l=LB[x]+bits(LX[x]),d=sym(D),g=DB[d]+bits(DX[d]);while(l--){o[w]=o[w-g];w++}}}}
+  return o}
+// доска: её файлы лежат под своим ключом, а ключ открывается общим
+function board(path,q,again){
+  return(bk?Promise.resolve(bk):fetch(B+'k.bin?'+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('net');return r.arrayBuffer()}).then(function(b){b=new Uint8Array(b);return bytes(dk,b).catch(function(){return bytes(od,b)}).catch(function(){return unlock(raw).then(function(){return bytes(dk,b).catch(function(){return bytes(od,b)})})})}).then(function(k){return bk=k}))
+  .then(function(k){return C.importKey('raw',k,{name:'HMAC',hash:'SHA-256'},false,['sign']).then(function(x){return C.sign('HMAC',x,new TextEncoder().encode(path))}).then(function(h){return fetch(B+'f/'+hex(new Uint8Array(h)).slice(0,24)+(q?'?'+q:''),{cache:'no-cache'})}).then(function(r){if(!r.ok)throw new Error('net');return r.arrayBuffer()}).then(function(b){return bytes(k,new Uint8Array(b))}).then(gunzip)})
+  .catch(function(e){if(e.message==='code'||e.message==='tg'){out(T?OLD:'Доступ закрыт.');throw e}if(again)throw e;bk=null;return board(path,q,1)})}
+var HOLD="(function(){var f=window.fetch.bind(window),P=parent.__SG;window.fetch=function(u,o){return /^https?:/.test(u)?f(u,o):P.fetch(u)};P.lock(document)})()";
+window.__SG={open:function(page){return board(page).then(function(b){return new TextDecoder().decode(b).replace('<head>','<head><scr'+'ipt>'+HOLD+'<\/scr'+'ipt>')})},
+  fetch:function(u){var x=String(u).split('?');return board(x[0],x[1]).then(function(b){return new Response(b)},function(){return new Response('',{status:404})})},lock:lock};
+// копирование, выделение, меню правой кнопки, сохранение и печать выключены
+function lock(d){var s=d.createElement('style');s.textContent='*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}input{-webkit-user-select:text!important;user-select:text!important}img,svg,canvas{-webkit-user-drag:none}@media print{html{display:none!important}}';d.head.appendChild(s);
+  ['copy','cut','contextmenu','dragstart','selectstart'].forEach(function(n){d.addEventListener(n,function(e){if(!/^(INPUT)$/.test(e.target.tagName||''))e.preventDefault()},true)});
+  d.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&/^[acpsuфсзыг]$/i.test(e.key)&&e.target.tagName!=='INPUT')e.preventDefault()},true)}
+// ник человека поверх экрана: по снимку видно, кто его сделал
+function wm(){try{
+var id=(ex&&ex.t!=null)?(''+ex.t):(me||'');
+var by=new TextEncoder().encode(id),h=2166136261>>>0,i;
+for(i=0;i<by.length;i++){h^=by[i];h=Math.imul(h,16777619)>>>0;}
+var uid=h&0xFFFF;
+var c=0xFFFFFFFF>>>0,bb=[uid&0xFF,(uid>>8)&0xFF],k,j;
+for(k=0;k<bb.length;k++){c=(c^bb[k])>>>0;for(j=0;j<8;j++)c=((c>>>1)^(0xEDB88320&(-(c&1))))>>>0;}
+var cr=(c^0xFFFFFFFF)>>>0;
+var bit=new Uint8Array(48),b;for(b=0;b<48;b++)bit[b]=(b<16?(uid>>>b)&1:(cr>>>(b-16))&1);
+var TW=240,TH=160,n=TW*TH,Bb=new Uint8Array(n),Qb=new Uint8Array(n),a=0x5151A7>>>0,t,r;
+for(i=0;i<n;i++){a=(a+0x6D2B79F5)>>>0;t=Math.imul(a^(a>>>15),1|a)>>>0;t=(((t+Math.imul(t^(t>>>7),61|t))>>>0)^t)>>>0;r=(t^(t>>>14))>>>0;Bb[i]=r%48;Qb[i]=(r>>>16)&1;}
+var lit=new Uint8Array(n);for(i=0;i<n;i++)lit[i]=(bit[Bb[i]]?Qb[i]===1:Qb[i]===0)?1:0;
+if(document.getElementById('wm'))return;
+var cv=document.createElement('canvas');cv.id='wm';cv.setAttribute('aria-hidden','true');
+cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2147483000;pointer-events:none';
+document.documentElement.appendChild(cv);
+var AL=18;
+function paint(){try{var dpr=window.devicePixelRatio||1,W=Math.max(1,Math.ceil(innerWidth*dpr)),H=Math.max(1,Math.ceil(innerHeight*dpr));cv.width=W;cv.height=H;var ctx=cv.getContext('2d'),im=ctx.createImageData(W,H),d=im.data,p=0,x,y,ty;for(y=0;y<H;y++){ty=(y%TH)*TW;for(x=0;x<W;x++){if(lit[ty+(x%TW)]){d[p]=255;d[p+1]=255;d[p+2]=255;d[p+3]=AL;}p+=4;}}ctx.putImageData(im,0,0);}catch(e){}}
+paint();var tm;addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(paint,250);});
+}catch(e){}}
+function out(m){save(null);try{m&&sessionStorage.setItem('sg_msg',m)}catch(e){}location.replace(location.pathname)}
+function start(){return get('p').then(function(t){var A=JSON.parse(t),s=document.createElement('style');s.textContent=A.css;document.head.appendChild(s);document.body.innerHTML=A.html;scrollTo(0,0);lock(document);wm();new Function('G',A.js)({get:get,net:net,out:out,name:me,tg:T,go:GO,until:ex.u||0,tv:ex.v||'',tvok:!!ex.y})})}
+function busy(b){$('go').disabled=b;$('go').textContent=b?'Проверяю…':'Войти'}
+function fail(e){busy(false);if(T){$('tgb').hidden=false;$('sub').textContent='Закрытый сервис. Вход только для своих.'}$('err').textContent=e.message==='tg'?'Этот вход работает только в Telegram, у того, кому его выдали.':e.message==='code'?(T?OLD:'Такого кода нет. Проверьте буквы и цифры или попросите новый код.'):e.message==='net'||e instanceof TypeError?'Нет связи. Проверьте интернет и попробуйте ещё раз.':'Не получилось войти. Обновите страницу и попробуйте ещё раз.'}
+function enter(code){var c=clean(code);if(c.length!==12){$('err').textContent='В коде 12 букв и цифр, например ABCD-2345-EFGH.';return}
+  busy(true);$('err').textContent='';derive(c).then(function(z){return wait(z,18).then(function(){save(hex(z));return start()})}).catch(fail)}
+// новый вход появляется на странице не сразу: внутри Telegram ждём до полутора минут, ничего нажимать не нужно
+function wait(z,n){return unlock(z).catch(function(e){if(!T||e.message!=='code'||!n)throw e;$('sub').textContent='Открываю доступ. Это займёт до минуты, окно не закрывайте…';return new Promise(function(ok){setTimeout(ok,5000)}).then(function(){return wait(z,n-1)})})}
+$('code').oninput=function(){var v=clean(this.value).slice(0,12);if(this.selectionStart===this.value.length)this.value=v.replace(/(.{4})(?=.)/g,'$1-')};
+$('gate').onsubmit=function(e){e.preventDefault();enter($('code').value)};
+try{var m=sessionStorage.getItem('sg_msg');if(m){$('err').textContent=m;sessionStorage.removeItem('sg_msg')}}catch(e){}
+if(!C){$('err').textContent='Этот браузер слишком старый. Откройте страницу в Safari или Chrome.';return}
+window.addEventListener('hashchange',function(){if(/[#&]k=/.test(location.hash))location.reload()});
+function begin(){
+  var h=/[#&?]k=([A-Za-z0-9-]{12,14})/.exec(location.hash),s=saved();
+  if(T){T.ready();T.expand();[['disableVerticalSwipes'],['setHeaderColor','#0e1116'],['setBackgroundColor','#0e1116'],['setBottomBarColor','#0e1116']].forEach(function(x){try{T[x[0]](x[1])}catch(e){}});
+    $('byc').hidden=true;$('tgb').textContent='Открыть бота';$('tgb').onclick=function(e){e.preventDefault();T.openTelegramLink(this.href);T.close()};if(!h&&!s)$('err').textContent='Откройте сервис кнопкой в боте: нажмите «Старт», потом «Открыть».'}
+  if(h){try{history.replaceState(null,'',location.pathname)}catch(e){}if(!T)$('code').value=h[1];else{$('tgb').hidden=true;$('sub').textContent='Вхожу…'}enter(h[1])}
+  else if(s&&/^[0-9a-f]{80}$/.test(s)){busy(true);$('go').textContent='Вхожу…';if(T){$('tgb').hidden=true;$('sub').textContent='Вхожу…'}unlock(unhex(s)).then(start).catch(function(e){if(e.message==='code'||e.message==='tg'){save(null);fail(e);if(!T&&e.message==='code')$('err').textContent='Доступ по прежнему коду закрыт. Введите новый код.'}else fail(e)})}
+}
+var GO=/[#&]go=stat(?:&b=([a-z]+-[a-z]+))?/.exec(location.hash);GO=GO&&(GO[1]||'eth-all');
+var it=/tgWebApp(Data|Version|Platform)=/.test(location.hash);try{it=it||/tgWebAppPlatform/.test(sessionStorage.getItem('__telegram__initParams')||'')}catch(e){}
+// чужой сайт не может показать сервис у себя в рамке
+if(!it&&window.top!==window.self){document.body.textContent='';return}
+if(it){var q=document.createElement('script');q.src='tg.js';q.onload=function(){T=window.Telegram&&Telegram.WebApp||null;begin()};q.onerror=begin;document.head.appendChild(q)}else begin();
+})();
+</script>
+</body>
+</html>
